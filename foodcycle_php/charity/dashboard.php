@@ -1,0 +1,4 @@
+<?php require_once __DIR__.'/../config/db.php'; require_once __DIR__.'/../includes/auth.php'; require_role('charity');
+$stmt=$pdo->prepare('SELECT mr.*, f.title, f.address FROM match_requests mr JOIN food_items f ON mr.food_id=f.id WHERE mr.charity_id=? ORDER BY mr.created_at DESC');$stmt->execute([user()['id']]);$rows=$stmt->fetchAll(); include __DIR__.'/../includes/header.php'; ?>
+<h2 class="fw-bold mb-3">公益單位後台</h2><a class="btn btn-success mb-3" href="/foodcycle_php/foods.php">搜尋可申請食品</a><div class="card p-3"><table class="table"><tr><th>食品</th><th>地址</th><th>人數</th><th>狀態</th><th>時間</th></tr><?php foreach($rows as $r): ?><tr><td><?=h($r['title'])?></td><td><?=h($r['address'])?></td><td><?=$r['people_count']?></td><td><?=h($r['status'])?></td><td><?=h($r['created_at'])?></td></tr><?php endforeach; ?></table></div>
+<?php include __DIR__.'/../includes/footer.php'; ?>

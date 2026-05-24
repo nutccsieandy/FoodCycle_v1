@@ -1,0 +1,6 @@
+<?php require_once __DIR__.'/config/db.php'; require_once __DIR__.'/includes/auth.php';
+$sql="SELECT f.*, c.name category, u.name store_name FROM food_items f JOIN food_categories c ON f.category_id=c.id JOIN users u ON f.store_id=u.id ORDER BY f.created_at DESC";
+$foods=$pdo->query($sql)->fetchAll(); include __DIR__.'/includes/header.php'; ?>
+<h2 class="fw-bold mb-3">剩食列表</h2><div class="row g-3">
+<?php foreach($foods as $f): ?><div class="col-md-6 col-lg-4"><div class="card food-card h-100 p-3"><div class="d-flex justify-content-between"><span class="badge text-bg-success"><?=h($f['category'])?></span><span class="badge text-bg-light"><?=h($f['status'])?></span></div><h5 class="fw-bold mt-3"><?=h($f['title'])?></h5><p class="text-muted small"><?=h($f['description'])?></p><div class="small">店家：<?=h($f['store_name'])?></div><div class="small">數量：<?=h($f['quantity'])?>　重量：<?=h($f['weight_kg'])?> kg</div><div class="small">期限：<?=h($f['expire_at'])?></div><div class="small mb-3">地址：<?=h($f['address'])?></div><?php if(is_login() && user()['role']==='charity' && $f['status']==='available'): ?><a class="btn btn-success" href="/foodcycle_php/charity/request.php?id=<?=$f['id']?>">申請領取</a><?php endif; ?></div></div><?php endforeach; ?>
+</div><?php include __DIR__.'/includes/footer.php'; ?>
